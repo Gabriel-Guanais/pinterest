@@ -1,98 +1,154 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import React from "react";
+import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+// Importando seu componente de Card (certifique-se que o caminho está correto)
+import { Card } from "@/components/card";
 
-export default function HomeScreen() {
+const HomeScreen = () => {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.page}>
+      {/* --- HEADER E BUSCA (Letra A e B do Mapa) --- */}
+      <View style={styles.headerContainer}>
+        {/* Barra de Pesquisa Estilizada */}
+        <View style={styles.searchBar}>
+          <Ionicons
+            name="search"
+            size={20}
+            color="#EE4D2D"
+            style={styles.icon}
+          />
+          <TextInput
+            placeholder="Buscar na Shopee"
+            placeholderTextColor={"#888"}
+            style={styles.input}
+          />
+          <Ionicons
+            name="camera-outline"
+            size={20}
+            color="#888"
+            style={styles.icon}
+          />
+        </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        {/* Filtros Horizontais (Letra B) */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.filterScroll}
+        >
+          <Text style={styles.filterTextActive}>Para você</Text>
+          <Text style={styles.filterText}>Ideias para artes</Text>
+          <Text style={styles.filterText}>Tecnologia</Text>
+          <Text style={styles.filterText}>Decoração</Text>
+          <Text style={styles.filterText}>Moda</Text>
+        </ScrollView>
+      </View>
+
+      {/* --- ÁREA DE CONTEÚDO ROLÁVEL --- */}
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Banner de Destaque (Simulando a área de ofertas) */}
+        <View style={styles.banner}>
+          <Text style={styles.bannerText}>Tecnologia até 30% OFF</Text>
+        </View>
+
+        {/* GRID DE PRODUTOS (Letra C) */}
+        <View style={styles.cardContainer}>
+          <Card
+            titulo="Apple MacBook "
+            image={require("@/assets/mulher1.png")}
+            valor={6991.91}
+          />
+          <Card
+            titulo="Carregador de Pilha"
+            image={require("@/assets/mulher1.png")} // Use a imagem correta se tiver
+            valor={107.4}
+          />
+          <Card
+            titulo="Fashion Style "
+            image={require("@/assets/mulher1.png")}
+            valor={45.9}
+          />
+          <Card
+            titulo="Fone "
+            image={require("@/assets/mulher1.png")}
+            valor={129.0}
+          />
+        </View>
+
+        {/* Espaçamento final para o conteúdo não ficar escondido atrás da TabBar */}
+        <View style={{ height: 100 }} />
+      </ScrollView>
+    </SafeAreaView>
   );
-}
+};
 
+export default HomeScreen;
+
+// --- ESTILIZAÇÃO ---
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  page: {
+    flex: 1,
+    backgroundColor: "rgb(39, 39, 39)", // Fundo escuro igual ao seu print
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  headerContainer: {
+    paddingTop: 10,
+    paddingHorizontal: 15,
+    backgroundColor: "rgb(39, 39, 39)",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  searchBar: {
+    flexDirection: "row",
+    backgroundColor: "#fff",
+    borderRadius: 4,
+    paddingHorizontal: 10,
+    height: 40,
+    alignItems: "center",
+    marginBottom: 15,
+  },
+  icon: {
+    marginHorizontal: 5,
+  },
+  input: {
+    flex: 1,
+    color: "#000",
+    fontSize: 14,
+  },
+  filterScroll: {
+    flexDirection: "row",
+    marginBottom: 10,
+  },
+  filterText: {
+    color: "#aaa",
+    marginRight: 25,
+    fontSize: 14,
+  },
+  filterTextActive: {
+    color: "#fff",
+    marginRight: 25,
+    fontSize: 14,
+    fontWeight: "bold",
+    borderBottomWidth: 2,
+    borderBottomColor: "#EE4D2D", // Linha laranja embaixo do ativo
+  },
+  banner: {
+    backgroundColor: "#EE4D2D",
+    margin: 15,
+    height: 120,
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  bannerText: {
+    color: "#fff",
+    fontSize: 20,
+    fontWeight: "bold",
+  },
+  cardContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap", // Permite que o segundo card vá para o lado
+    justifyContent: "space-between", // Coloca um na esquerda e outro na direita
+    paddingHorizontal: 15, // Espaçamento nas bordas da tela
+    width: "100%", // MUDAR DE 48% PARA 100%
   },
 });

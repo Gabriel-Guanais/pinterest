@@ -1,33 +1,40 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Ionicons } from "@expo/vector-icons";
+import FontAwesome from "@expo/vector-icons/FontAwesome";
+import { Tabs } from "expo-router";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+      screenOptions={{ tabBarActiveTintColor: "#EE4D2D", headerShown: false }}
+    >
+      {/* 1. ABA HOME (Ficheiro index.tsx) */}
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
+          tabBarIcon: ({ color }) => (
+            <FontAwesome size={28} name="home" color={color} />
+          ),
+        }}
+      />
+
+      {/* 2. ABA OFICIAIS (Ficheiro oficiais.tsx) */}
+      <Tabs.Screen
+        name="oficiais" // Nome tem de ser igual ao ficheiro oficiais.tsx
+        options={{
+          title: "Oficiais",
+          tabBarIcon: ({ color }) => (
+            <FontAwesome size={28} name="check-circle" color={color} />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="busca" // Nome tem de ser igual ao ficheiro oficiais.tsx
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Oficiais",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="search" size={20} color={color} />
+          ),
         }}
       />
     </Tabs>
